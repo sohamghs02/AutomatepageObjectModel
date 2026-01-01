@@ -1,13 +1,21 @@
 package com.ibm.pages;
 
-import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.FindBy;
+import org.openqa.selenium.support.How;
+import org.openqa.selenium.support.PageFactory;
 
 public class loginPage {
-	private By userNameInput;
-    private By passwordInput;
-    private By submitButton;
-    private By errorMessage;
+	
+	@FindBy (how = How.ID, using = "username")
+	private WebElement userNameInput;
+	@FindBy (how = How.ID, using = "password")
+    private WebElement passwordInput;
+	@FindBy (how = How.ID, using = "submit")
+    private WebElement submitButton;
+	@FindBy (how = How.ID, using = "error")
+    private WebElement errorMessage;
 
     WebDriver driver;
 
@@ -15,58 +23,59 @@ public class loginPage {
         this.driver = driver;
         driver.get("https://practicetestautomation.com/practice-test-login/");
 
-        setUserNameInput(By.id("username"));
-        setPasswordInput(By.id("password"));
-        setSubmitButton(By.id("submit"));
-        setErrorMessage(By.id("error"));       
+//        setUserNameInput(By.id("username"));
+//        setPasswordInput(By.id("password"));
+//        setSubmitButton(By.id("submit"));
+//        setErrorMessage(By.id("error")); 
+        PageFactory.initElements(driver, this);
     }
     
  // Getters & Setters
-    public By getUserNameInput() {
-        return userNameInput;
-    }
-
-    public void setUserNameInput(By userNameInput) {
-        this.userNameInput = userNameInput;
-    }
-
-    public By getPasswordInput() {
-        return passwordInput;
-    }
-
-    public void setPasswordInput(By passwordInput) {
-        this.passwordInput = passwordInput;
-    }
-
-    public By getSubmitButton() {
-        return submitButton;
-    }
-
-    public void setSubmitButton(By submitButton) {
-        this.submitButton = submitButton;
-    }
-    
-	public By getErrorMessage() {
-	    return errorMessage;
-	}
-	public void setErrorMessage(By errorMessage) {
-		this.errorMessage = errorMessage;
-	}
+//    public By getUserNameInput() {
+//        return userNameInput;
+//    }
+//
+//    public void setUserNameInput(By userNameInput) {
+//        this.userNameInput = userNameInput;
+//    }
+//
+//    public By getPasswordInput() {
+//        return passwordInput;
+//    }
+//
+//    public void setPasswordInput(By passwordInput) {
+//        this.passwordInput = passwordInput;
+//    }
+//
+//    public By getSubmitButton() {
+//        return submitButton;
+//    }
+//
+//    public void setSubmitButton(By submitButton) {
+//        this.submitButton = submitButton;
+//    }
+//    
+//	public By getErrorMessage() {
+//	    return errorMessage;
+//	}
+//	public void setErrorMessage(By errorMessage) {
+//		this.errorMessage = errorMessage;
+//	}
 
 
     // Actions
     public void enterUsername(String username) {
-        driver.findElement(userNameInput).clear();
-        driver.findElement(userNameInput).sendKeys(username);
+        userNameInput.clear();
+        userNameInput.sendKeys(username);
     }
 
     public void enterPassword(String password) {
-        driver.findElement(passwordInput).clear();
-        driver.findElement(passwordInput).sendKeys(password);
+        passwordInput.clear();
+        passwordInput.sendKeys(password);
     }
 
     public void clickSubmit() {
-        driver.findElement(submitButton).click();
+        submitButton.click();
     }
     
 
@@ -86,6 +95,6 @@ public class loginPage {
     }
     
     public boolean isErrorMessageDisplayed() {
-    		return driver.findElement(errorMessage).isDisplayed();
+    		return errorMessage.isDisplayed();
     }
 }
